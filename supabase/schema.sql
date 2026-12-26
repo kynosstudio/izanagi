@@ -175,22 +175,27 @@ create policy "izanagi comentarios admin" on public.izanagi_comentarios
   for all to authenticated using (public.eh_admin()) with check (public.eh_admin());
 
 -- ------------------------------------------- resultado da votação (etapa 2)
--- View agregada: contagens por música, sem expor aparelho_hash.
--- Roda com os direitos do dono (security_invoker = false), então lê os
--- votos mesmo sem policy pública de select na tabela.
-create or replace view public.izanagi_votacao_resultado
-with (security_invoker = false) as
-select
-  m.id as musica_id,
-  count(v.id) filter (where v.voto = 1) as positivos,
-  count(v.id) filter (where v.voto = -1) as negativos,
-  count(v.id) as total
-from public.izanagi_musicas m
-left join public.izanagi_votos v on v.musica_id = m.id
-where m.status = 'publicado'
-group by m.id;
+-- Função agregada: contagens por música, sem expor aparelho_hash.
+-- security definer: lê os votos mesmo sem policy pública de select na
+-- tabela (view comum devolveu 401 no PostgREST ao testar em 26/12/2026).
+-- Uso no site: POST /rest/v1/rpc/izanagi_votacao_resultado
+drop view if exists public.izanagi_votacao_resultado;
+create or replace function public.izanagi_votacao_resultado()
+returns table (musica_id uuid, positivos bigint, negativos bigint, total bigint)
+language sql stable security definer set search_path = public as $$
+  select
+    m.id,
+    count(v.id) filter (where v.voto = 1),
+    count(v.id) filter (where v.voto = -1),
+    count(v.id)
+  from public.izanagi_musicas m
+  left join public.izanagi_votos v on v.musica_id = m.id
+  where m.status = 'publicado'
+  group by m.id
+$$;
 
-grant select on public.izanagi_votacao_resultado to anon, authenticated;
+revoke all on function public.izanagi_votacao_resultado() from public;
+grant execute on function public.izanagi_votacao_resultado() to anon, authenticated;
 
 -- --------------------------------------------------------------- grants
 -- Sem grant, o PostgREST devolve 401 mesmo com policy certa: grant libera
