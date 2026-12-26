@@ -192,6 +192,18 @@ group by m.id;
 
 grant select on public.izanagi_votacao_resultado to anon, authenticated;
 
+-- --------------------------------------------------------------- grants
+-- Sem grant, o PostgREST devolve 401 mesmo com policy certa: grant libera
+-- a porta, RLS decide a linha. Público: lê publicado/aprovado e insere
+-- voto/comentário. Admin (authenticated + eh_admin nas policies): tudo.
+grant select on public.izanagi_projetos, public.izanagi_musicas,
+  public.izanagi_comentarios to anon, authenticated;
+grant insert on public.izanagi_votos, public.izanagi_comentarios
+  to anon, authenticated;
+grant select, insert, update, delete on public.izanagi_projetos,
+  public.izanagi_musicas, public.izanagi_votos, public.izanagi_comentarios
+  to authenticated;
+
 -- ------------------------------------------------- storage: áudio e capas
 -- Leitura pública (player/capa no site), escrita só admin (etapa 4).
 insert into storage.buckets (id, name, public)
