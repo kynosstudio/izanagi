@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Izanagi — Prévias</title>
+<meta name="description" content="Guias e prévias das músicas do Izanagi: ouça, leia a letra e acompanhe os projetos em construção.">
+<meta name="theme-color" content="#17102a">
+<meta property="og:title" content="Izanagi — Prévias">
+<meta property="og:description" content="Ouça as guias e prévias. Play na cara, letra do lado.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://izanagi.kynoslabs.com.br/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="./" aria-label="Izanagi — início">
+    <svg class="marca-icone" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path class="engrenagem" d="M24 4l2.2 5.1 5.3-1.7 1 5.5 5.5 1-1.7 5.3L41.4 21 36.3 23.2l1.7 5.3-5.5 1-1 5.5-5.3-1.7L24 38.4l-2.2-5.1-5.3 1.7-1-5.5-5.5-1 1.7-5.3L6.6 21l5.1-2.2L10 13.5l5.5-1 1-5.5 5.3 1.7z" transform="translate(0 3)"/>
+      <path class="lua" d="M30.5 15.5a9 9 0 1 0 4 12.6A10.5 10.5 0 0 1 30.5 15.5z"/>
+    </svg>
+    <span class="marca-nome">IZANAGI</span>
+  </a>
+  <nav class="nav" aria-label="Navegação principal">
+    <a class="nav-item ativo" href="./" aria-current="page">Prévias</a>
+    <span class="nav-item em-breve" aria-disabled="true" title="Em breve">Portfólio</span>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="hero-engrenagem" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <path d="M50 6l4.6 10.6 11-3.5 2 11.4 11.4 2-3.5 11L86.1 42 75.5 46.6l3.5 11-11.4 2-2 11.4-11-3.5L50 78.1l-4.6-10.6-11 3.5-2-11.4-11.4-2 3.5-11L13.9 42l10.6-4.6-3.5-11 11.4-2 2-11.4 11 3.5z"/>
+      <circle cx="50" cy="42" r="17"/>
+    </svg>
+    <p class="hero-etiqueta">Guias &amp; prévias</p>
+    <h1>Ouça antes<br>de sair.</h1>
+    <p class="hero-texto">Ideias, singles, EPs e álbuns em construção — direto da oficina.</p>
+  </section>
+
+  <section class="previas" aria-labelledby="titulo-previas">
+    <div class="previas-cabeca">
+      <h2 id="titulo-previas">Prévias</h2>
+      <div class="filtros" role="group" aria-label="Filtrar por tipo" id="filtros" hidden>
+        <button type="button" class="filtro ativo" data-filtro="tudo" aria-pressed="true">Tudo</button>
+        <button type="button" class="filtro" data-filtro="single" aria-pressed="false">Singles</button>
+        <button type="button" class="filtro" data-filtro="ep" aria-pressed="false">EPs</button>
+        <button type="button" class="filtro" data-filtro="album" aria-pressed="false">Álbuns</button>
+        <button type="button" class="filtro" data-filtro="ideia" aria-pressed="false">Ideias</button>
+        <button type="button" class="filtro" data-filtro="guia" aria-pressed="false">Guias</button>
+      </div>
+    </div>
+
+    <p class="estado" id="estado-carregando">Carregando prévias…</p>
+
+    <div class="vazio" id="estado-vazio" hidden>
+      <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path class="engrenagem" d="M24 4l2.2 5.1 5.3-1.7 1 5.5 5.5 1-1.7 5.3L41.4 21 36.3 23.2l1.7 5.3-5.5 1-1 5.5-5.3-1.7L24 38.4l-2.2-5.1-5.3 1.7-1-5.5-5.5-1 1.7-5.3L6.6 21l5.1-2.2L10 13.5l5.5-1 1-5.5 5.3 1.7z" transform="translate(0 3)"/>
+        <path class="lua" d="M30.5 15.5a9 9 0 1 0 4 12.6A10.5 10.5 0 0 1 30.5 15.5z"/>
+      </svg>
+      <h3>A primeira prévia está a caminho</h3>
+      <p>A engrenagem já está girando. Volta daqui a pouco.</p>
+    </div>
+
+    <p class="estado" id="estado-filtro-vazio" hidden>Nada desse tipo por aqui ainda.</p>
+
+    <div class="lista" id="lista"></div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>Izanagi</span>
+  <span class="rodape-ponto" aria-hidden="true">·</span>
+  <a href="https://kynoslabs.com.br/">Kynos</a>
+</footer>
+
+<script src="assets/supabase-config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
